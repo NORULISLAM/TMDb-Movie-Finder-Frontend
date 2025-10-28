@@ -1,0 +1,125 @@
+/* Tailwind v4 */
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+/* Root Variables */
+:root {
+  --color-primary: 99 102 241; /* indigo-500 */
+  --color-card-dark: 17 24 39; /* neutral-900 */
+  --color-card-light: 255 255 255; /* white */
+  color-scheme: light dark;
+}
+
+/* Theme Variants */
+.dark-theme {
+  --color-background: 10 10 17; /* Near black */
+  --color-foreground: 229 231 235; /* gray-200 */
+  --color-muted-foreground: 156 163 175; /* gray-400 */
+  --color-card: var(--color-card-dark);
+}
+
+.light-theme {
+  --color-background: 249 250 251; /* gray-50 */
+  --color-foreground: 17 24 39; /* gray-900 */
+  --color-muted-foreground: 107 114 128; /* gray-500 */
+  --color-card: var(--color-card-light);
+}
+
+/* Base Classes */
+.bg-background {
+  background-color: rgb(var(--color-background));
+}
+.text-foreground {
+  color: rgb(var(--color-foreground));
+}
+.text-muted-foreground {
+  color: rgb(var(--color-muted-foreground));
+}
+.bg-card {
+  background-color: rgb(var(--color-card));
+}
+.border-border {
+  border-color: rgb(var(--color-muted-foreground) / 0.2);
+}
+
+/*Gradients */
+.gradient-text-vibrant {
+  background-image: linear-gradient(90deg, #6366f1, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Line Clamp */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+/* Custom card shadow for 3D/Floating look */
+.movie-card-pro-max {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.movie-card-pro-max:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 10px 30px rgba(99, 102, 241, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.2);
+}
